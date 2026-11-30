@@ -1,0 +1,19 @@
+{
+  "model": "Yoob-ASR-Pro v1",
+  "model_link": "[Yoob-ASR-Pro v1](https://yoob.com/speech-to-text/)",
+  "params_b": 0.0,
+  "access": "proprietary",
+  "submitted": "2026-12-01",
+  "unicode_form": "NFKC",
+  "number_words": true,
+  "filler_words": true,
+  "speed_x": null,
+  "datasets": [
+    "coral_conversation",
+    "coral_read_aloud",
+    "cv17_da",
+    "fleurs_da",
+    "ftspeech"
+  ],
+  "backend": "hosted API (https://tts-api.yoob.com/v1/audio/transcriptions, model=yoob-asr-pro-v1, language=da)"
+}
