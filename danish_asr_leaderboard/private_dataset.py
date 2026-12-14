@@ -74,7 +74,7 @@ def evaluate_private(args, options) -> None:
     rows, dataset_sha = load_local_dataset(
         source_csv, Path(args.audio_cache_dir), args.max_samples,
     )
-    if args.backend in ("mistral", "syv"):
+    if args.backend in ("mistral", "syv", "yoob"):
         cache_path = getattr(options, f"{args.backend}_cache")
         if cache_path:
             cache = Path(cache_path)
@@ -109,7 +109,7 @@ def evaluate_private(args, options) -> None:
         "max_samples": args.max_samples,
         "wer": compute_wer(refs, hyps),
         "cer": compute_cer(refs, hyps),
-        "speed_x": audio_s / infer_s if infer_s > 0 else None,
+        "speed_x": audio_s / infer_s if infer_s > 0 and args.backend != "yoob" else None,
         "normalization": {key: getattr(args, key) for key in (
             "unicode_form", "number_words", "filler_words",
         )},

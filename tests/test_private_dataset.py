@@ -253,7 +253,7 @@ def test_private_allows_empty_transcripts_and_batch_fallback(local_data, tmp_pat
 
 
 @pytest.mark.skipif(os.name != "posix", reason="Unix permission bits")
-@pytest.mark.parametrize("provider", ["mistral", "syv"])
+@pytest.mark.parametrize("provider", ["mistral", "syv", "yoob"])
 def test_private_files_and_existing_cache_are_owner_only(
     local_data, tmp_path, monkeypatch, provider,
 ):

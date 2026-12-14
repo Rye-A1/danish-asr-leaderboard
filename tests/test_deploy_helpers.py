@@ -522,3 +522,24 @@ def test_summary_date_comes_from_the_payload_not_the_clock():
     ld, _ = build_seo_payload(_ROWS)
     payload = json.loads(ld.removeprefix('<script type="application/ld+json">').removesuffix("</script>"))
     assert payload["dateModified"] == "2026-09-05"
+
+
+def test_yoob_submission_keeps_identity_links_and_dates_consistent(monkeypatch):
+    import update_space
+
+    root = Path(__file__).resolve().parent.parent
+    result = json.loads((root / "results/yoob-asr-pro-v1.json").read_text())
+    meta = json.loads((root / "outputs/yoob-asr-pro-v1/meta.json").read_text())
+    monkeypatch.setattr(update_space, "_bootstrap_cis", lambda: {})
+    board = build_leaderboard_json(pd.DataFrame([result]))
+    for metric in ("wer", "cer"):
+        row, = board[metric]
+        assert row["name"] == meta["model"] == "yoob-asr-pro-v1"
+        assert update_space._slugify(row["name"]) == "yoob-asr-pro-v1"
+        assert row["entry_kind"] == "system" and row["configuration"] == "Hosted API"
+        assert row["url"] == "https://yoob.com/speech-to-text/"
+        assert row["logo"] == "https://yoob.com/favicon.ico"
+        assert row["access"] == "proprietary" and row["speed_x"] is None
+        assert row["size"] == "—"
+        assert row["submitted"] == row["released"] == meta["submitted"] == "2026-12-11"
+        assert row["date_basis"] == "score"

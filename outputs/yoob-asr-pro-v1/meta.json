@@ -1,9 +1,9 @@
 {
-  "model": "Yoob-ASR-Pro v1",
-  "model_link": "[Yoob-ASR-Pro v1](https://yoob.com/speech-to-text/)",
+  "model": "yoob-asr-pro-v1",
+  "model_link": "[yoob-asr-pro-v1](https://yoob.com/speech-to-text/)",
   "params_b": 0.0,
   "access": "proprietary",
-  "submitted": "2026-12-01",
+  "submitted": "2026-12-11",
   "unicode_form": "NFKC",
   "number_words": true,
   "filler_words": true,
@@ -15,5 +15,10 @@
     "fleurs_da",
     "ftspeech"
   ],
-  "backend": "hosted API (https://tts-api.yoob.com/v1/audio/transcriptions, model=yoob-asr-pro-v1, language=da)"
+  "backend": "yoob",
+  "target_language": "da",
+  "endpoint": "https://tts-api.yoob.com/v1/audio/transcriptions",
+  "benchmark_revision": "ffdb276f79bcaba7c9cc314ebb48ea6925e149ab",
+  "pr_revision": "d304c7a8ad8d90f944e6dbdadc3914ac3bd0debe",
+  "spoken_numbers": true
 }

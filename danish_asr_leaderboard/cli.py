@@ -20,7 +20,7 @@ from danish_asr_leaderboard.results import (
 )
 from danish_asr_leaderboard.scoring import transcribe_dataset
 
-API_BACKENDS = {"elevenlabs", "azure-openai", "google-chirp", "soniox", "ordbogen", "syv", "mistral"}
+API_BACKENDS = {"elevenlabs", "azure-openai", "google-chirp", "soniox", "ordbogen", "syv", "mistral", "yoob"}
 
 
 def _notify(msg: str) -> None:
@@ -119,6 +119,10 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("--mistral-concurrency", type=int, default=4)
     ap.add_argument("--mistral-rpm", type=int, default=60,
                     help="Maximum Mistral request starts per minute (0 disables pacing)")
+    # Yoob
+    ap.add_argument("--yoob-cache", default=None,
+                    help="Required JSONL transcript cache for Yoob requests")
+    ap.add_argument("--yoob-concurrency", type=int, default=4)
     return ap.parse_args()
 
 
@@ -162,6 +166,9 @@ def _options_from_args(args: argparse.Namespace) -> LoadOptions:
         mistral_cache=args.mistral_cache,
         mistral_concurrency=args.mistral_concurrency,
         mistral_rpm=args.mistral_rpm,
+        # Yoob
+        yoob_cache=args.yoob_cache,
+        yoob_concurrency=args.yoob_concurrency,
     )
 
 
@@ -202,6 +209,8 @@ def main() -> None:
 
     # --- Resolve params_b ---
     params_b = args.params_b
+    if params_b is None and args.backend == "yoob":
+        params_b = 0.0
     if params_b is None:
         params_b = fetch_params_b(model_id, backend.model)
     if params_b is None:
@@ -245,9 +254,10 @@ def main() -> None:
 
     backend.release()
 
-    speed_x = round(total_audio / total_infer, 1) if total_infer > 0 else None
+    speed_x = (round(total_audio / total_infer, 1)
+               if total_infer > 0 and args.backend != "yoob" else None)
 
-    access = "proprietary" if args.backend == "mistral" else args.access
+    access = "proprietary" if args.backend in {"mistral", "yoob"} else args.access
     result = EvalResult(
         model=model_link(model_id),
         params_b=params_b,
@@ -275,6 +285,10 @@ def main() -> None:
             "speed_x": speed_x,
             "datasets": list(loaded.keys()),
         }
+        if args.backend == "yoob":
+            from danish_asr_leaderboard.backends.api.yoob import ENDPOINT
+            meta.update({"backend": "yoob", "target_language": "da",
+                         "endpoint": ENDPOINT, "spoken_numbers": True})
         if args.backend in {"transformers-remote", "nemotron-transcribe", "lfm3-audio",
                             "nemotron-unified-da", "transcribepsy-da"} and args.model_revision:
             meta["model_revision"] = args.model_revision
@@ -312,7 +326,8 @@ def main() -> None:
         print(f"  {col + '_wer':<24}: {wer[f'{col}_wer']}%  (CER: {cer[f'{col}_cer']}%)")
     print(f"  {'mean_wer (core 5)':<24}: {result.mean_wer}%")
     print(f"  {'mean_cer (core 5)':<24}: {result.mean_cer}%")
-    print(f"  {'speed_x':<24}: {result.speed_x}x real-time")
+    print(f"  {'speed_x':<24}: {result.speed_x}x real-time" if result.speed_x is not None
+          else f"  {'speed_x':<24}: not measured")
     print(f"\nSaved: {out_path}")
 
 

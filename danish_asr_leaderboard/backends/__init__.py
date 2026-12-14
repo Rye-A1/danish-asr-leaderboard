@@ -40,6 +40,7 @@ from danish_asr_leaderboard.backends.api import (  # noqa: F401,E402
     ordbogen,
     soniox,
     syv,
+    yoob,
 )
 
 __all__ = [
