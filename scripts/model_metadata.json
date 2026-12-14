@@ -723,5 +723,19 @@
     "training_data": null,
     "model_card": "https://huggingface.co/moondream/parakeet-ultra",
     "paper": null
+  },
+  "yoob-asr-pro-v1": {
+    "entry_kind": "system",
+    "configuration": "Hosted API",
+    "released": {
+      "date": "2026-11-18",
+      "source": "best guess",
+      "note": "Contributor reports the public speech-to-text API launched in the week of 2026-11-18; the exact release date is not independently verified. The Over Time chart plots each score on its evaluation date.",
+      "plot_by": "submitted"
+    },
+    "training_code": null,
+    "training_data": null,
+    "model_card": "https://yoob.com/speech-to-text/",
+    "paper": null
   }
 }

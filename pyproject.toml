@@ -88,6 +88,7 @@ google-chirp   = ["google-cloud-speech>=2.26.0"]
 soniox         = ["soniox>=0.1.0"]
 syv            = ["openai>=1.0.0"]
 mistral        = ["mistralai>=3.3.0,<4"]
+yoob           = ["requests>=2.31.0"]
 dev            = ["pytest>=8.0"]
 
 [dependency-groups]

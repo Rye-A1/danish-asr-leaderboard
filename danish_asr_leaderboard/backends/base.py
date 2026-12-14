@@ -58,6 +58,9 @@ class LoadOptions:
     mistral_cache: str | None = None
     mistral_concurrency: int = 4
     mistral_rpm: int = 60
+    # Yoob hosted transcription
+    yoob_cache: str | None = None
+    yoob_concurrency: int = 4
 
 
 class TranscriptionError(RuntimeError):

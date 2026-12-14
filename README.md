@@ -62,11 +62,12 @@ uv pip install -e ".[azure-openai]"
 uv pip install -e ".[google-chirp]"
 uv pip install -e ".[soniox]"
 uv pip install -e ".[mistral]"        # hosted Voxtral Transcribe 3
+uv pip install -e ".[yoob]"           # hosted Yoob ASR
 ```
 
 Available extras: `transformers`, `transformers-remote`, `wav2vec2`,
 `faster-whisper`, `qwen-asr`, `saga2`, `nemo`, `nemotron-asr`, `nemotron-transcribe`, `voxtral`, `danstral`, `seamless`, `cohere-asr`,
-`vibevoice`, `brage`, `nemo-vendor`, `lfm3-audio`, `elevenlabs`, `azure-openai`, `google-chirp`, `soniox`, `syv`, `mistral`.
+`vibevoice`, `brage`, `nemo-vendor`, `lfm3-audio`, `elevenlabs`, `azure-openai`, `google-chirp`, `soniox`, `syv`, `mistral`, `yoob`.
 
 > **NeMo note:** install `nemo_toolkit[asr]` *first* to avoid
 > dependency-resolver conflicts: `uv pip install "nemo_toolkit[asr]"` then
@@ -175,6 +176,13 @@ danish-asr-eval --model voxtral-mini-transcribe-3-0 --backend mistral \
   --max-samples 20 --out-dir eval_audio_cache/mistral-pilot-results \
   --outputs-dir eval_audio_cache/mistral-pilot-outputs
 
+# Yoob: export YOOB_API_KEY privately in the shell first. Each request sets
+# language=da; the required cache lets interrupted runs reuse transcripts.
+danish-asr-eval --model yoob-asr-pro-v1 --backend yoob \
+  --yoob-cache eval_audio_cache/yoob-asr-pro-v1.jsonl \
+  --max-samples 20 --out-dir eval_audio_cache/yoob-pilot-results \
+  --outputs-dir eval_audio_cache/yoob-pilot-outputs
+
 # Quick smoke test (cap samples per dataset)
 danish-asr-eval --model openai/whisper-large-v3 --backend transformers --max-samples 100
 
@@ -204,7 +212,7 @@ per-API credentials, `--access open|proprietary`, …). Available backends:
 
 `transformers`, `transformers-remote`, `wav2vec2`, `faster-whisper`, `qwen-asr`, `saga2`, `nemo`, `nemo-salm`, `nemotron-asr`, `nemotron-transcribe`, `nemotron-unified-da`, `transcribepsy-da`, `lfm3-audio`,
 `voxtral`, `danstral`, `seamless`, `cohere-asr`, `vibevoice`, `brage`, `elevenlabs`,
-`azure-openai`, `google-chirp`, `soniox`, `syv`, `mistral`.
+`azure-openai`, `google-chirp`, `soniox`, `syv`, `mistral`, `yoob`.
 
 Each run writes `results/<model-slug>.json` with per-dataset WER/CER, the core
 means, speed, and metadata. It also persists the **raw, un-normalised** per-sample
@@ -234,8 +242,8 @@ danish-asr-eval --model openai/whisper-small --backend transformers --dataset my
 The CSV and audio are checked before loading the model. Scores and transcripts
 are saved under `results/private/` and `outputs/private/`, separate from public
 leaderboard results. Generated private directories and files are owner-only on
-Unix; check access controls on other systems. If using `--syv-cache` or
-`--mistral-cache`, place the cache in `private-data/` or outside the repository.
+Unix; check access controls on other systems. If using `--syv-cache`,
+`--mistral-cache` or `--yoob-cache`, place it in `private-data/` or outside the repository.
 The same applies to custom output directories passed through command-line options.
 A failed transcription stops the run without writing a score. Hosted backends
 send the audio to their provider; use them only when that is appropriate for the data.

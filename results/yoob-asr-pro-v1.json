@@ -1,0 +1,19 @@
+{
+  "model": "[yoob-asr-pro-v1](https://yoob.com/speech-to-text/)",
+  "params_b": 0.0,
+  "coral_conversation_wer": 14.03,
+  "coral_read_aloud_wer": 8.03,
+  "cv17_da_wer": 4.67,
+  "fleurs_da_wer": 5.5,
+  "ftspeech_wer": 5.48,
+  "mean_wer": 7.54,
+  "coral_conversation_cer": 8.17,
+  "coral_read_aloud_cer": 3.16,
+  "cv17_da_cer": 1.52,
+  "fleurs_da_cer": 2.14,
+  "ftspeech_cer": 3.01,
+  "mean_cer": 3.6,
+  "speed_x": null,
+  "submitted": "2026-12-11",
+  "access": "proprietary"
+}

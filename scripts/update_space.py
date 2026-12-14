@@ -73,6 +73,7 @@ PROVIDER_DOCS = {
     "gpt-transcribe": "https://developers.openai.com/api/docs/models/gpt-transcribe",
     "voxtral-mini-transcribe-3-0": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-0",
     "voxtral-small-transcribe-3-0": "https://docs.mistral.ai/models/voxtral-small-transcribe-3-0",
+    "yoob": "https://yoob.com/speech-to-text/",
 }
 
 # Logos for hosted/API models (no HF avatar). Same substring keys as PROVIDER_DOCS.
@@ -88,6 +89,7 @@ PROVIDER_LOGO = {
     "gpt-transcribe": "https://developers.openai.com/favicon.png",
     "voxtral-mini-transcribe-3-0": "https://mistral.ai/favicon.ico",
     "voxtral-small-transcribe-3-0": "https://mistral.ai/favicon.ico",
+    "yoob": "https://yoob.com/favicon.ico",
 }
 
 # API models that have an HF org — fall back to that org's avatar when there is
